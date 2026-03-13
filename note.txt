@@ -1,0 +1,34 @@
+============================
+  OrangeHRM Login E2E Project
+============================
+
+WEBSITE: https://opensource-demo.orangehrmlive.com/web/index.php/auth/login
+DEFAULT CREDENTIALS: Admin / admin123
+
+HOW TO RUN
+----------
+Option 1 - Maven:
+  mvn clean test
+
+Option 2 - IntelliJ:
+  Right-click testNG.xml → Run
+
+Option 3 - Run specific tag:
+  mvn clean test -Dcucumber.filter.tags="@smoke"
+
+PROJECT STRUCTURE
+-----------------
+runner/         → CucumberRunner.java       (TestNG entry point)
+stepDefination/ → commonStepDef.java        (Gherkin step implementations)
+util/           → DriverUtil.java           (WebDriver + Properties manager)
+              → ScreenshotUtil.java        (Auto screenshot on failure)
+
+resources/
+  config/       → CommonURL.properties      (App URLs)
+  locator/      → CommonLocators.properties (XPath locators)
+  finalFeatures/→ E2Esanity.feature         (BDD scenarios)
+
+REPORTS
+-------
+After run, find HTML report at:
+  target/cucumber-reports/cucumber.html
