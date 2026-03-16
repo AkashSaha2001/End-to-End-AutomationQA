@@ -27,7 +27,7 @@ public class commonStepDef {
     public void setUp() {
         DriverUtil.initDriver("chrome");
         driver = DriverUtil.getDriver();
-        wait = new WebDriverWait(driver, Duration.ofSeconds(15));
+        wait = new WebDriverWait(driver, Duration.ofSeconds(10));
     }
 
     @After
@@ -36,24 +36,24 @@ public class commonStepDef {
             byte[] screenshot = ScreenshotUtil.captureScreenshotAsBytes();
             scenario.attach(screenshot, "image/png", scenario.getName());
         }
-        DriverUtil.quitDriver();
+//        DriverUtil.quitDriver();
     }
 
     // ─── Login Step Definitions ───────────────────────────────────────────────
 
     @Given("I am on the OrangeHRM login page")
     public void iAmOnTheLoginPage() {
-        String url = DriverUtil.getURL("base.url");
+        String url = DriverUtil.getURL("url");
         driver.get(url);
         wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath(DriverUtil.getLocator("login.username.input"))));
+                By.xpath(DriverUtil.getLocator("loginUsername"))));
         System.out.println("Navigated to: " + url);
     }
 
     @When("I enter username {string}")
     public void iEnterUsername(String username) {
         WebElement usernameField = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath(DriverUtil.getLocator("login.username.input"))));
+                By.xpath(DriverUtil.getLocator("loginUsername"))));
         usernameField.clear();
         usernameField.sendKeys(username);
         System.out.println("Entered username: " + username);
@@ -62,16 +62,16 @@ public class commonStepDef {
     @And("I enter password {string}")
     public void iEnterPassword(String password) {
         WebElement passwordField = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath(DriverUtil.getLocator("login.password.input"))));
+                By.xpath(DriverUtil.getLocator("loginPassword"))));
         passwordField.clear();
         passwordField.sendKeys(password);
-        System.out.println("Entered password: ****");
+        System.out.println("Entered password: "+ password);
     }
 
     @And("I click the login button")
     public void iClickTheLoginButton() {
         WebElement loginBtn = wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath(DriverUtil.getLocator("login.submit.button"))));
+                By.xpath(DriverUtil.getLocator("loginSubmitButton"))));
         loginBtn.click();
         System.out.println("Clicked Login button");
     }
@@ -88,7 +88,7 @@ public class commonStepDef {
     @Then("I should see an error message {string}")
     public void iShouldSeeAnErrorMessage(String expectedMessage) {
         WebElement errorMsg = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath(DriverUtil.getLocator("login.error.message"))));
+                By.xpath(DriverUtil.getLocator("loginErrorMessage"))));
         String actualMessage = errorMsg.getText();
         Assert.assertEquals(actualMessage, expectedMessage,
                 "Error message mismatch!");

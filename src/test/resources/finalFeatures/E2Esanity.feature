@@ -10,13 +10,34 @@ Feature: OrangeHRM Login Functionality
     Then I should be redirected to the dashboard
 
     Examples:
-    Admin | password  |
-    admin | admin123  |
+    |Admin | password  |
+    |Admin | admin123  |
 
   @smoke @login
-  Scenario: Failed login with invalid credentials
+  Scenario Outline: Failed login with invalid credentials
     Given I am on the OrangeHRM login page
-    When I enter username "invalidUser"
-    And I enter password "wrongPass"
+    When I enter username "<invalidUser>"
+    And I enter password "<wrongPass>"
     And I click the login button
-    Then I should see an error message "Invalid credentials"
+    Then I should see an error message "<errorMessage>"
+
+    Examples:
+      | invalidUser | wrongPass | errorMessage        |
+      | admin       | password  | Invalid credentials |
+
+
+
+    Scenario Outline: After Login User goes to the Admin panel & search a user and edit the details of the user
+      Given I am on the OrangeHRM login page
+      When I enter username "<Admin>"
+      And I enter password "<password>"
+      And I click the login button
+      Then I should be redirected to the dashboard
+      And user should validate the page name is "<PageName>"
+
+      Examples:
+        | Admin | password | PageName  |  |
+        | admin | admin123 | Dashboard |  |
+
+
+
