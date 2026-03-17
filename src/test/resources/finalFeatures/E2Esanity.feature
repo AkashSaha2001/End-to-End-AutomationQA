@@ -34,10 +34,11 @@ Feature: OrangeHRM Login Functionality
       And I click the login button
       Then I should be redirected to the dashboard
       And user should validate the page name is "<PageName>"
+      And user goes to the Admin section
 
       Examples:
-        | Admin | password | PageName  |  |
-        | admin | admin123 | Dashboard |  |
+        | Admin | password | PageName  |
+        | admin | admin123 | Dashboard |
 
 
 
